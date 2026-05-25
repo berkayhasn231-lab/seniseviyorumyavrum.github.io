@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Necibe ❤️ Berkay</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+overflow-x:hidden;
+background:linear-gradient(-45deg,#ff003c,#ff4d6d,#ff758f,#ff1744,#ff4b2b);
+background-size:400% 400%;
+animation:bg 12s ease infinite;
+color:white;
+}
+
+@keyframes bg{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+/* BACKGROUND */
+
+.background{
+position:fixed;
+width:100%;
+height:100vh;
+overflow:hidden;
+z-index:-1;
+}
+
+.float{
+position:absolute;
+animation:float linear infinite;
+opacity:0.9;
+}
+
+@keyframes float{
+0%{
+transform:translateY(100vh) rotate(0deg);
+}
+100%{
+transform:translateY(-120vh) rotate(360deg);
+}
+}
+
+/* HERO */
+
+.hero{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+padding:20px;
+}
+
+.hero h1{
+font-family:'Pacifico',cursive;
+font-size:90px;
+text-shadow:0 0 25px red;
+animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+0%,100%{
+transform:translateY(0);
+}
+50%{
+transform:translateY(-12px);
+}
+}
+
+.hero h2{
+margin-top:20px;
+font-size:38px;
+animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+0%{transform:scale(1);}
+50%{transform:scale(1.06);}
+100%{transform:scale(1);}
+}
+
+.typing{
+margin-top:25px;
+font-size:30px;
+font-weight:bold;
+animation:shake 2s infinite;
+}
+
+@keyframes shake{
+0%{transform:translateX(0);}
+25%{transform:translateX(-4px);}
+50%{transform:translateX(4px);}
+75%{transform:translateX(-4px);}
+100%{transform:translateX(0);}
+}
+
+/* BUTTON */
+
+.btn{
+margin-top:40px;
+padding:18px 45px;
+border:none;
+border-radius:50px;
+background:white;
+color:#ff004c;
+font-size:22px;
+font-weight:bold;
+cursor:pointer;
+transition:0.4s;
+box-shadow:0 0 20px rgba(255,255,255,0.5);
+}
+
+.btn:hover{
+transform:scale(1.1);
+}
+
+/* MARQUEE */
+
+.marquee{
+overflow:hidden;
+white-space:nowrap;
+padding:18px 0;
+background:rgba(255,255,255,0.1);
+backdrop-filter:blur(10px);
+}
+
+.marquee-content{
+display:inline-block;
+animation:marquee 18s linear infinite;
+font-size:24px;
+font-weight:bold;
+}
+
+@keyframes marquee{
+0%{transform:translateX(100%);}
+100%{transform:translateX(-100%);}
+}
+
+/* SECTION */
+
+section{
+padding:100px 10%;
+}
+
+.card{
+background:rgba(255,255,255,0.13);
+backdrop-filter:blur(10px);
+padding:45px;
+border-radius:35px;
+margin-bottom:50px;
+box-shadow:0 0 20px rgba(0,0,0,0.35);
+animation:updown 4s infinite;
+}
+
+@keyframes updown{
+0%,100%{
+transform:translateY(0);
+}
+50%{
+transform:translateY(-8px);
+}
+}
+
+.card h2{
+font-size:48px;
+margin-bottom:20px;
+font-family:'Pacifico',cursive;
+text-shadow:0 0 10px rgba(255,255,255,0.5);
+}
+
+.card p{
+font-size:22px;
+line-height:2.1;
+}
+
+/* COUNTER */
+
+.counter{
+margin-top:25px;
+font-size:35px;
+font-weight:bold;
+}
+
+/* POPUP */
+
+.popup{
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+background:#ff004c;
+padding:35px;
+border-radius:30px;
+display:none;
+z-index:999;
+text-align:center;
+box-shadow:0 0 30px red;
+}
+
+.popup h2{
+font-size:38px;
+}
+
+/* FLY */
+
+.fly{
+position:fixed;
+font-size:38px;
+animation:flyUp 4s linear forwards;
+pointer-events:none;
+}
+
+@keyframes flyUp{
+0%{
+transform:translateY(0);
+opacity:1;
+}
+100%{
+transform:translateY(-700px) translateX(120px) rotate(360deg);
+opacity:0;
+}
+}
+
+footer{
+text-align:center;
+padding:60px;
+font-size:30px;
+font-family:'Pacifico',cursive;
+}
+
+@media(max-width:700px){
+
+.hero h1{
+font-size:55px;
+}
+
+.hero h2{
+font-size:25px;
+}
+
+.typing{
+font-size:20px;
+}
+
+.card h2{
+font-size:34px;
+}
+
+.card p{
+font-size:18px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="background" id="background"></div>
+
+<div class="popup" id="popup">
+<h2>❤️ Seni Çok Seviyorum ❤️</h2>
+</div>
+
+<div class="hero">
+
+<h1>Necibe ❤️ Berkay</h1>
+
+<h2>🎂 İyi ki doğdun sevgilim 🎂</h2>
+
+<div class="typing">
+❤️ Sen benim en güzel hikayemsin ❤️
+</div>
+
+<button class="btn" onclick="showLove()">
+❤️ Bana Dokun ❤️
+</button>
+
+</div>
+
+<div class="marquee">
+<div class="marquee-content">
+🎂 İyi ki doğdun Necibe ❤️ Güzelim ❤️ Garım ❤️ Bebeğim ❤️ Hayatımın Anlamı ❤️ Ömrüm ❤️ Seni Çok Seviyorum ❤️
+</div>
+</div>
+
+<section>
+
+<div class="card">
+
+<h2>🎂 26.05.2026 🎂</h2>
+
+<p>
+Bugün sıradan bir gün değil...  
+Bugün benim en sevdiğim insanın doğduğu gün ❤️  
+
+İyi ki doğdun sevgilim...  
+İyi ki bu dünyaya geldin.  
+Çünkü sen geldin ve benim dünyam güzelleşti.  
+
+Bazen sadece sesini duymak bile bütün günümü güzelleştiriyor.  
+Bazen sadece adını görmek bile yüzümde istemsiz bir gülümseme oluşturuyor.  
+
+Sen benim huzurumsun.  
+Sen benim mutluluğumsun.  
+Sen benim kalbimin en güzel yerisin ❤️
+</p>
+
+</div>
+
+<div class="card">
+
+<h2>❤️ Necibe ❤️</h2>
+
+<p>
+Doğum tarihin: 26.05.2010 🎂  
+
+Bugün senin günün...  
+Bugün herkes sana iyi ki doğdun diyecek ama ben sana başka bir şey söylemek istiyorum...  
+
+İyi ki hayatıma girdin.  
+İyi ki kalbime dokundun.  
+İyi ki benim sevgilim oldun ❤️  
+
+Seninle geçen her saniye benim için çok değerli.  
+Çünkü sen benim en sevdiğim insansın.
+</p>
+
+</div>
+
+<div class="card">
+
+<h2>✨ Bizim Hikayemiz ✨</h2>
+
+<p>
+19.10.2025 tarihinde başlayan hikayemiz...  
+O gün aslında her şey değişti.  
+
+Belki sen farkında değildin ama ben seni tanıdığım andan itibaren başka biri oldum.  
+Daha mutlu biri...  
+Daha huzurlu biri...  
+
+Seninle konuşurken zamanın nasıl geçtiğini anlamıyorum.  
+Seninle gülerken dünyadaki bütün kötü şeyler yok oluyormuş gibi hissediyorum ❤️
+</p>
+
+<div class="counter" id="counter"></div>
+
+</div>
+
+<div class="card">
+
+<h2>🌹 Sana Söylemek İstediklerim 🌹</h2>
+
+<p>
+Bazen gece uyumadan önce seni düşünüyorum...  
+Sonra kendi kendime gülümsüyorum.  
+
+Çünkü hayatımda sen varsın.  
+
+Bir insan başka bir insanı bu kadar özleyebilir mi bilmiyorum ama ben seni bazen aynı gün içinde bile özlüyorum ❤️  
+
+Seninle konuşmak bağımlılık gibi.  
+Sesin huzur gibi.  
+Bakışların şiir gibi.  
+
+Sen benim en güzel tesadüfümsün sevgilim.
+</p>
+
+</div>
+
+<div class="card">
+
+<h2>❤️ İçimde Kalanlar ❤️</h2>
+
+<p>
+Bazen korkuyorum...  
+Bir gün seni kaybetmekten korkuyorum.  
+
+Çünkü sen gidince hayatımdaki bütün renkler gider gibi hissediyorum.  
+Sen olmayınca eksik hissediyorum.  
+
+Sen benim alışkanlığım değil...  
+Sen benim kalbimsin.  
+
+Ve ben seni gerçekten çok seviyorum ❤️
+</p>
+
+</div>
+
+<div class="card">
+
+<h2>🎂 Nice Güzel Yaşlara 🎂</h2>
+
+<p>
+Bugün yeni yaşına giriyorsun sevgilim...  
+Umarım bütün hayallerin gerçekleşir.  
+
+Umarım hep mutlu olursun.  
+Umarım gözlerinden hiç gülümseme eksik olmaz ❤️  
+
+Ve umarım bir gün dönüp baktığında  
+“İyi ki Berkay hayatımdaydı” dersin...  
+
+Çünkü ben her zaman  
+“İyi ki Necibe hayatımda” diyeceğim ❤️
+</p>
+
+</div>
+
+<div class="card">
+
+<h2>❤️ Sonsuza Dek ❤️</h2>
+
+<p>
+Belki yıllar geçecek...  
+Belki çok şey değişecek...  
+
+Ama benim sana olan sevgim hiç değişmeyecek ❤️  
+
+Çünkü sen benim ilk heyecanımsın.  
+İlk mutluluğumsun.  
+İlk huzurumsun.  
+
+Sen benim sevgilimsin,  
+bitanemsin,  
+ömrümsün ❤️
+</p>
+
+</div>
+
+</section>
+
+<footer>
+❤️ Berkay & Necibe Sonsuza Dek ❤️
+</footer>
+
+<script>
+
+const bg=document.getElementById("background");
+
+function createFloat(){
+
+const item=document.createElement("div");
+
+item.classList.add("float");
+
+const emojis=["❤️","🌹","🎂"];
+
+item.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
+
+item.style.left=Math.random()*100+"vw";
+
+item.style.fontSize=Math.random()*40+25+"px";
+
+item.style.animationDuration=Math.random()*6+5+"s";
+
+bg.appendChild(item);
+
+setTimeout(()=>{
+item.remove();
+},12000);
+
+}
+
+setInterval(createFloat,220);
+
+function showLove(){
+
+for(let i=0;i<60;i++){
+
+const fly=document.createElement("div");
+
+fly.classList.add("fly");
+
+const emojis=["❤️","🌹","🎂"];
+
+fly.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
+
+fly.style.left=Math.random()*100+"vw";
+
+fly.style.top="80vh";
+
+document.body.appendChild(fly);
+
+setTimeout(()=>{
+fly.remove();
+},4000);
+
+}
+
+const popup=document.getElementById("popup");
+
+popup.style.display="block";
+
+setTimeout(()=>{
+popup.style.display="none";
+},3000);
+
+}
+
+const startDate = new Date("2025-10-19T00:00:00");
+
+function updateCounter(){
+
+const now = new Date();
+
+const diff = now - startDate;
+
+const days = Math.floor(diff/(1000*60*60*24));
+
+const hours = Math.floor((diff/(1000*60*60))%24);
+
+const minutes = Math.floor((diff/(1000*60))%60);
+
+document.getElementById("counter").innerHTML =
+❤️ ${days} gündür sevgiliyiz ❤️ ${hours} saat ${minutes} dakika ❤️;
+
+}
+
+updateCounter();
+
+setInterval(updateCounter,1000);
+
+</script>
+
+</body>
+</html>
